@@ -1,8 +1,8 @@
 package service
 
 import (
-	"testing"
 	"ToDo-App/internal/entity"
+	"testing"
 )
 
 func TestCreateTask(t *testing.T) {
@@ -85,12 +85,19 @@ func TestFindTask(t *testing.T) {
 		t.Errorf("Expected no error, got %v", err)
 	}
 
-	foundTask, err := todo.FindTask(1)
-	if err != nil {
-		t.Errorf("Expected no error, got %v", err)
-	}
+	t.Run("find task: ", func(t *testing.T) {
+		foundTask, err := todo.FindTask(1)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
 
-	if foundTask.ID != 1 {
-		t.Errorf("Expected task with ID 1, got %v", foundTask.ID)
-	}
+		if foundTask.ID != 1 {
+			t.Errorf("Expected task with ID 1, got %v", foundTask.ID)
+		}
+	})
+
+	t.Run("find not existing task: ", func(t *testing.T) {
+		foundTask, err = todo.FindTask(999)
+		if err == nil {t.Log()}
+	})
 }
