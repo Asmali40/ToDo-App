@@ -41,10 +41,19 @@ func TestDeleteTask(t *testing.T) {
 		t.Errorf("Expected no error, got %v", err)
 	}
 
-	err = todo.DeleteTask(2)
-	if err != nil {
-		t.Errorf("Expected no error, got %v", err)
-	}
+	t.Run("deleting existing task", func(t *testing.T) {
+		err = todo.DeleteTask(2)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
+	})
+
+	t.Run("deleting not existing task", func(t *testing.T) {
+		err = todo.DeleteTask(999)
+		if err == nil {
+			t.Errorf("Expected error, got %v", err)
+		}
+	})
 }
 
 func TestListTask(t *testing.T) {
