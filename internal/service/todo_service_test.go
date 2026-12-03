@@ -9,26 +9,31 @@ func TestCreateTask(t *testing.T) {
 	todo := CreateToDoService()
 
 	task := entity.Task{
-		ID: 1,
-		Title: "Test Task",
+		ID:          1,
+		Title:       "Test Task",
 		Description: "This is a test task",
-		Status: true,
+		Status:      true,
 	}
 
-	err := todo.CreateTask(task)
-	if err != nil {
-		t.Errorf("Expected no error, got %v", err)
-	}
+	t.Run("creating task: ", func(t *testing.T) {
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
+	})
+
+	t.Run("check if task is created", func(t *testing.T) {
+	})
 }
 
 func TestDeleteTask(t *testing.T) {
 	todo := CreateToDoService()
 
 	task := entity.Task{
-		ID: 2,
-		Title: "Test delete Task",
+		ID:          2,
+		Title:       "Test delete Task",
 		Description: "This is a test deletetask",
-		Status: false,
+		Status:      false,
 	}
 
 	err := todo.CreateTask(task)
@@ -46,22 +51,22 @@ func TestListTask(t *testing.T) {
 	todo := CreateToDoService()
 
 	todo.CreateTask(entity.Task{
-		ID: 3,
-		Title: "Test list Task",
+		ID:          3,
+		Title:       "Test list Task",
 		Description: "This is a test list task",
-		Status: false,
+		Status:      false,
 	})
 	todo.CreateTask(entity.Task{
-		ID: 4,
-		Title: "Test list Task 2",
+		ID:          4,
+		Title:       "Test list Task 2",
 		Description: "This is a test list task 2",
-		Status: true,
+		Status:      true,
 	})
 	todo.CreateTask(entity.Task{
-		ID: 5,
-		Title: "Test list Task 3",
+		ID:          5,
+		Title:       "Test list Task 3",
 		Description: "This is a test list task 3",
-		Status: false,
+		Status:      false,
 	})
 
 	err := todo.ListTasks()
@@ -74,10 +79,10 @@ func TestFindTask(t *testing.T) {
 	todo := CreateToDoService()
 
 	task := entity.Task{
-		ID: 1,
-		Title: "Test Task",
+		ID:          1,
+		Title:       "Test Task",
 		Description: "This is a test task",
-		Status: true,
+		Status:      true,
 	}
 
 	err := todo.CreateTask(task)
@@ -97,7 +102,12 @@ func TestFindTask(t *testing.T) {
 	})
 
 	t.Run("find not existing task: ", func(t *testing.T) {
-		foundTask, err = todo.FindTask(999)
-		if err == nil {t.Log()}
+		foundTask, err := todo.FindTask(999)
+		if err == nil {
+			t.Errorf("Error Expected, got %v", err)
+		}
+		if foundTask.ID == 999 {
+			t.Errorf("Error expected, got %v", err)
+		}
 	})
 }
