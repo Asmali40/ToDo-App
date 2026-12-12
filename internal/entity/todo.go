@@ -1,8 +1,8 @@
 package entity
 
 type Task struct {
-	ID          int
-	Title       string
-	Description string
-	Status      bool
+	ID          int    `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Status      bool   `json:"status"`
 }
