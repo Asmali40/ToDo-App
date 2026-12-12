@@ -78,6 +78,8 @@ func TestListTask(t *testing.T) {
 		Status:      false,
 	})
 
+	t.Run("list all tasks")
+
 	err := todo.ListTasks()
 	if err != nil {
 		t.Errorf("Expected no error, got %v", err)
