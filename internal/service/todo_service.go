@@ -2,7 +2,6 @@ package service
 
 import (
 	"ToDo-App/internal/entity"
-	"errors"
 	"fmt"
 )
 
@@ -10,23 +9,23 @@ type TodoService struct {
 	tasks []*entity.Task
 }
 
-func (t *TodoService) CreateTask(task entity.Task) (error) {
+func (t *TodoService) CreateTask(task entity.Task) error {
 	if task.ID <= 0 || task.Title == "" || task.Description == "" {
-		return errors.New("task missing")
+		return ErrMissingTask
 	}
 
 	for i := range t.tasks {
 		if task.ID == t.tasks[i].ID {
-			return errors.New("task with ID already exists")
+			return ErrAlreadyExists
 		}
 	}
 	t.tasks = append(t.tasks, &task)
 	return nil
 }
 
-func (t *TodoService) DeleteTask(id int) (error) {
+func (t *TodoService) DeleteTask(id int) error {
 	if id <= 0 {
-		return errors.New("invalid id")
+		return ErrInvalidID
 	}
 
 	for i, v := range t.tasks {
@@ -35,13 +34,13 @@ func (t *TodoService) DeleteTask(id int) (error) {
 			return nil
 		}
 	}
-	return errors.New("task does not exist")
+	return ErrTaskNotExists
 }
 
 func (t *TodoService) ListTasks() error {
 
 	if len(t.tasks) == 0 {
-		return errors.New("list is empty")
+		return ErrListEmpty
 	}
 
 	for _, v := range t.tasks {
@@ -56,12 +55,12 @@ func (t *TodoService) FindTask(id int) (entity.Task, error) {
 			return *v, nil
 		}
 	}
-	return entity.Task{}, errors.New("task not found")
+	return entity.Task{}, ErrNotFoundTask
 }
 
 func (t *TodoService) UpdateTask(id int, action string) error {
 	if id <= 0 {
-		return errors.New("invalid id")
+		return ErrInvalidID
 	}
 
 	for _, v := range t.tasks {
@@ -74,7 +73,7 @@ func (t *TodoService) UpdateTask(id int, action string) error {
 				fmt.Scan(&newTitle)
 
 				if newTitle == "" {
-					return errors.New("invalid input")
+					return ErrInvalidInput
 				}
 
 				v.Title = newTitle
@@ -87,24 +86,24 @@ func (t *TodoService) UpdateTask(id int, action string) error {
 				fmt.Scan(&newDescription)
 
 				if newDescription == "" {
-					return errors.New("invalid input")
+					return ErrInvalidInput
 				}
 
 				v.Description = newDescription
 				return nil
 
 			default:
-				return errors.New("invalid input")
+				return ErrInvalidInput
 
 			}
 		}
 	}
-	return errors.New("task with id does not exist")
+	return ErrTaskNotExists
 }
 
 func (t *TodoService) CompleteTask(id int) error {
 	if id <= 0 {
-		return errors.New("invalid id")
+		return ErrInvalidID
 	}
 
 	for _, v := range t.tasks {
@@ -113,13 +112,13 @@ func (t *TodoService) CompleteTask(id int) error {
 			return nil
 		}
 	}
-	return errors.New("task not found")
+	return ErrNotFoundTask
 
 }
 
 func (t *TodoService) UncompleteTask(id int) error {
 	if id <= 0 {
-		return errors.New("invalid id")
+		return ErrInvalidID
 	}
 
 	for _, v := range t.tasks {
@@ -128,7 +127,7 @@ func (t *TodoService) UncompleteTask(id int) error {
 			return nil
 		}
 	}
-	return errors.New("task not found")
+	return ErrNotFoundTask
 
 }
 
