@@ -94,14 +94,33 @@ func main() {
 			}
 
 		case "5":
+			var newInput string
+
 			fmt.Print("task you want to update: ")
-			fmt.Scan(&input)
+			fmt.Scan(&inputID)
 
 			fmt.Print("1) update title")
 			fmt.Print("2) update description")
 			fmt.Scan(&action)
 
-			err = todoService.UpdateTask(inputID, action)
+			switch action {
+			case "1":
+				fmt.Print("New Title: ")
+				fmt.Scan(&newInput)
+
+				err = todoService.UpdateTask(inputID, action, newInput)
+				if err != nil {fmt.Println(err)}
+				fmt.Println(tasks)
+
+			case "2":
+				fmt.Print("New Description: ")
+				fmt.Scan(&newInput)
+
+				err = todoService.UpdateTask(inputID, action, newInput)
+				if err != nil {fmt.Println(err)}
+				fmt.Println(tasks)
+			}
+
 			if err != nil {
 				fmt.Println(err)
 			}

@@ -58,7 +58,7 @@ func (t *TodoService) FindTask(id int) (entity.Task, error) {
 	return entity.Task{}, ErrTaskNotFound
 }
 
-func (t *TodoService) UpdateTask(id int, action string) error {
+func (t *TodoService) UpdateTask(id int, action string, newValue string) error {
 	if id <= 0 {
 		return ErrInvalidID
 	}
@@ -67,29 +67,17 @@ func (t *TodoService) UpdateTask(id int, action string) error {
 		if v.ID == id {
 			switch action {
 			case "1":
-				var newTitle string
-
-				fmt.Print("New Title: ")
-				fmt.Scan(&newTitle)
-
-				if newTitle == "" {
+				if newValue == "" {
 					return ErrInvalidInput
 				}
-
-				v.Title = newTitle
+				v.Title = newValue
 				return nil
 
 			case "2":
-				var newDescription string
-
-				fmt.Print("New Description: ")
-				fmt.Scan(&newDescription)
-
-				if newDescription == "" {
+				if newValue == "" {
 					return ErrInvalidInput
 				}
-
-				v.Description = newDescription
+				v.Description = newValue
 				return nil
 
 			default:
