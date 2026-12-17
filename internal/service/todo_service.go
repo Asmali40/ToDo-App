@@ -34,7 +34,7 @@ func (t *TodoService) DeleteTask(id int) error {
 			return nil
 		}
 	}
-	return ErrTaskNotExists
+	return ErrTaskNotFound
 }
 
 func (t *TodoService) ListTasks() error {
@@ -98,7 +98,7 @@ func (t *TodoService) UpdateTask(id int, action string) error {
 			}
 		}
 	}
-	return ErrTaskNotExists
+	return ErrTaskNotFound
 }
 
 func (t *TodoService) CompleteTask(id int) error {
