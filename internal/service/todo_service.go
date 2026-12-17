@@ -16,7 +16,7 @@ func (t *TodoService) CreateTask(task entity.Task) error {
 
 	for i := range t.tasks {
 		if task.ID == t.tasks[i].ID {
-			return ErrAlreadyExists
+			return ErrTaskAlreadyExists
 		}
 	}
 	t.tasks = append(t.tasks, &task)
@@ -55,7 +55,7 @@ func (t *TodoService) FindTask(id int) (entity.Task, error) {
 			return *v, nil
 		}
 	}
-	return entity.Task{}, ErrNotFoundTask
+	return entity.Task{}, ErrTaskNotFound
 }
 
 func (t *TodoService) UpdateTask(id int, action string) error {
@@ -112,7 +112,7 @@ func (t *TodoService) CompleteTask(id int) error {
 			return nil
 		}
 	}
-	return ErrNotFoundTask
+	return ErrTaskNotFound
 
 }
 
@@ -127,7 +127,7 @@ func (t *TodoService) UncompleteTask(id int) error {
 			return nil
 		}
 	}
-	return ErrNotFoundTask
+	return ErrTaskNotFound
 
 }
 
