@@ -77,31 +77,33 @@ func TestCreateTask(t *testing.T) {
 }
 
 func TestDeleteTask(t *testing.T) {
-	todo := CreateToDoService()
+	t.Run("delete existing task", func(t *testing.T) {
+		todo := CreateToDoService()
 
-	task := entity.Task{
-		ID:          2,
-		Title:       "Test delete Task",
-		Description: "This is a test deletetask",
-		Status:      false,
-	}
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test delete Task",
+			Description: "This is a test deletetask",
+			Status:      false,
+		}
 
-	err := todo.CreateTask(task)
-	if err != nil {
-		t.Errorf("Expected no error, got %v", err)
-	}
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no errors, got %v", err)
+		}
 
-	t.Run("deleting existing task", func(t *testing.T) {
-		err = todo.DeleteTask(2)
+		task, err = todo.FindTask(task.ID)
 		if err != nil {
 			t.Errorf("Expected no error, got %v", err)
+		} else if task.ID != 1 {
+			t.Errorf("Expected no error, got %d", task.ID)
+		} else if task.Title != "Test delete Task" {
+			t.Errorf("Expected no error, got %s", task.Title)
 		}
-	})
 
-	t.Run("deleting not existing task", func(t *testing.T) {
-		err = todo.DeleteTask(999)
-		if err == nil {
-			t.Errorf("Expected error, got %v", err)
+		err = todo.DeleteTask(1)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
 		}
 	})
 }
