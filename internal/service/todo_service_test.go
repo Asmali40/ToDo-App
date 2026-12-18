@@ -6,16 +6,16 @@ import (
 )
 
 func TestCreateTask(t *testing.T) {
-	todo := CreateToDoService()
-
-	task := entity.Task{
-		ID:          1,
-		Title:       "Test Task",
-		Description: "This is a test task",
-		Status:      true,
-	}
-
 	t.Run("creating task: ", func(t *testing.T) {
+		todo := CreateToDoService()
+
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test Task",
+			Description: "This is a test task",
+			Status:      true,
+		}
+
 		err := todo.CreateTask(task)
 		if err != nil {
 			t.Errorf("Expected no error, got %v", err)
@@ -23,6 +23,56 @@ func TestCreateTask(t *testing.T) {
 	})
 
 	t.Run("check if task is created", func(t *testing.T) {
+		todo := CreateToDoService()
+
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test Task",
+			Description: "This is a test task",
+			Status:      true,
+		}
+
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
+
+		task, err = todo.FindTask(1)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		} else if task.ID != 1 {
+			t.Errorf("Expected no error, got %d", task.ID)
+		} else if task.Title != "Test Task" {
+			t.Errorf("Expected no error, got %s", task.Title)
+		}
+	})
+
+	t.Run("create task with existing id", func(t *testing.T) {
+		todo := CreateToDoService()
+
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test Task",
+			Description: "This is a test task",
+			Status:      true,
+		}
+
+		task2 := entity.Task{
+			ID:          1,
+			Title:       "Test Task 2",
+			Description: "This is a second test task",
+			Status:      false,
+		}
+
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
+
+		err = todo.CreateTask(task2)
+		if err == nil {
+			t.Error("Expected an error when creating a task with an existing ID")
+		}
 	})
 }
 
@@ -77,8 +127,6 @@ func TestListTask(t *testing.T) {
 		Description: "This is a test list task 3",
 		Status:      false,
 	})
-
-	t.Run("list all tasks")
 
 	err := todo.ListTasks()
 	if err != nil {
