@@ -1,4 +1,4 @@
-.PHONY: run test format
+.PHONY: run test format lint
 
 run:
 	go run ./cmd/api
@@ -8,3 +8,6 @@ test:
 
 format:
 	go fmt ./...
+
+lint:
+	golangci-lint run
