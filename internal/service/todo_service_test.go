@@ -202,21 +202,21 @@ func TestListTask(t *testing.T) {
 }
 
 func TestFindTask(t *testing.T) {
-	todo := CreateToDoService()
+	t.Run("find task", func(t *testing.T) {
+		todo := CreateToDoService()
 
-	task := entity.Task{
-		ID:          1,
-		Title:       "Test Task",
-		Description: "This is a test task",
-		Status:      true,
-	}
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test Task",
+			Description: "This is a test task",
+			Status:      true,
+		}
 
-	err := todo.CreateTask(task)
-	if err != nil {
-		t.Errorf("Expected no error, got %v", err)
-	}
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
 
-	t.Run("find task: ", func(t *testing.T) {
 		foundTask, err := todo.FindTask(1)
 		if err != nil {
 			t.Errorf("Expected no error, got %v", err)
@@ -228,12 +228,24 @@ func TestFindTask(t *testing.T) {
 	})
 
 	t.Run("find not existing task: ", func(t *testing.T) {
-		foundTask, err := todo.FindTask(999)
+		todo := CreateToDoService()
+
+		task := entity.Task{
+			ID:          1,
+			Title:       "Test Task",
+			Description: "This is a test task",
+			Status:      true,
+		}
+
+		err := todo.CreateTask(task)
+		if err != nil {
+			t.Errorf("Expected no error, got %v", err)
+		}
+
+		_, err = todo.FindTask(999)
 		if err == nil {
-			t.Errorf("Error Expected, got %v", err)
+			t.Errorf("Expected error, got nil")
 		}
-		if foundTask.ID == 999 {
-			t.Errorf("Error expected, got %v", err)
-		}
+
 	})
 }
