@@ -317,7 +317,7 @@ func TestUpdateTask(t *testing.T) {
 			t.Fatalf("expected no error, got %v", err)
 		}
 
-		err = todo.UpdateTask(1, "1", "new description")
+		err = todo.UpdateTask(1, "2", "new description")
 		if err != nil {
 			t.Errorf("expected no error, got %v", err)
 		}
