@@ -2,7 +2,6 @@ package service
 
 import (
 	"ToDo-App/internal/entity"
-	"fmt"
 )
 
 type TodoService struct {
@@ -37,16 +36,8 @@ func (t *TodoService) DeleteTask(id int) error {
 	return ErrTaskNotFound
 }
 
-func (t *TodoService) ListTasks() error {
-
-	if len(t.tasks) == 0 {
-		return ErrListEmpty
-	}
-
-	for _, v := range t.tasks {
-		fmt.Printf("ID: %v | TITLE: %v | DESCRIPTION: %v | STATUS: %v\n", v.ID, v.Title, v.Description, v.Status)
-	}
-	return nil
+func (t *TodoService) ListTasks() []*entity.Task {
+	return t.tasks
 }
 
 func (t *TodoService) FindTask(id int) (entity.Task, error) {
