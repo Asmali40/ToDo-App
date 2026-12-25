@@ -75,11 +75,11 @@ func main() {
 			fmt.Println(tasks)
 
 		case "3":
-			var err error
+			list := todoService.ListTasks()
 
-			err = todoService.ListTasks()
-			if err != nil {
-				fmt.Println(err)
+			for _, v := range list {
+				fmt.Printf("ID: %d | Title: %s | Description: %s | Status: %t\n",
+					v.ID, v.Title, v.Description, v.Status)
 			}
 
 		case "4":
@@ -109,7 +109,9 @@ func main() {
 				fmt.Scan(&newInput)
 
 				err = todoService.UpdateTask(inputID, action, newInput)
-				if err != nil {fmt.Println(err)}
+				if err != nil {
+					fmt.Println(err)
+				}
 				fmt.Println(tasks)
 
 			case "2":
@@ -117,7 +119,9 @@ func main() {
 				fmt.Scan(&newInput)
 
 				err = todoService.UpdateTask(inputID, action, newInput)
-				if err != nil {fmt.Println(err)}
+				if err != nil {
+					fmt.Println(err)
+				}
 				fmt.Println(tasks)
 			}
 
