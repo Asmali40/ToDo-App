@@ -176,29 +176,52 @@ func TestDeleteTask(t *testing.T) {
 func TestListTask(t *testing.T) {
 	todo := CreateToDoService()
 
-	todo.CreateTask(entity.Task{
+	todo1 := entity.Task{
 		ID:          3,
 		Title:       "test list task",
 		Description: "This is a test list task",
 		Status:      false,
-	})
-	todo.CreateTask(entity.Task{
+	}
+
+	err := todo.CreateTask(todo1)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	todo2 := entity.Task{
 		ID:          4,
 		Title:       "test list task 2",
 		Description: "this is a test list task 2",
 		Status:      true,
-	})
-	todo.CreateTask(entity.Task{
+	}
+
+	err = todo.CreateTask(todo2)
+	if err != nil {
+		t.Fatalf("expected no error, got %v", err)
+	}
+
+	todo3 := entity.Task{
 		ID:          5,
 		Title:       "test list task 3",
 		Description: "this is a test list task 3",
 		Status:      false,
-	})
-
-	err := todo.ListTasks()
-	if err != nil {
-		t.Errorf("expected no error, got %v", err)
 	}
+
+	err = todo.CreateTask(todo3)
+	if err != nil {
+		t.Fatalf("expected no errog, got %v", err)
+	}
+
+	list := todo.ListTasks()
+	if len(list) != 3 {
+		t.Fatalf("expected 3 tasks, got %d", len(list))
+	}
+
+	for _, task := range list {
+		t.Logf("ID: %d | Title: %s | Description: %s | Status: %t",
+			task.ID, task.Title, task.Description, task.Status)
+	}
+
 }
 
 func TestFindTask(t *testing.T) {
