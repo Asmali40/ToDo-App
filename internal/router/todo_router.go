@@ -5,17 +5,17 @@ import (
 	"net/http"
 )
 
-func NewRouter() *http.ServeMux {
+func NewRouter(todoHandler *handler.TodoHandler) *http.ServeMux {
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /todos", handler.ListTasks)
-	router.HandleFunc("GET /todos/{id}", handler.FindTask)
+	router.HandleFunc("GET /todos", todoHandler.ListTasks)
+	router.HandleFunc("GET /todos/{id}", todoHandler.FindTask)
 
-	router.HandleFunc("POST /todos", handler.CreateTask)
+	router.HandleFunc("POST /todos", todoHandler.CreateTask)
 
-	router.HandleFunc("PATCH /todos/{id}", handler.UpdateTask)
+	router.HandleFunc("PATCH /todos/{id}", todoHandler.UpdateTask)
 
-	router.HandleFunc("DELETE /todos/{id}", handler.DeleteTask)
+	router.HandleFunc("DELETE /todos/{id}", todoHandler.DeleteTask)
 
 	return router
 }
