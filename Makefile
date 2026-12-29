@@ -1,6 +1,7 @@
 .PHONY: run test format lint
 
 run:
+	gotestsum --format testname ./internal/service
 	go run ./cmd/api
 
 test:
