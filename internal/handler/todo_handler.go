@@ -60,7 +60,7 @@ func (h *TodoHandler) DeleteTask(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "deleted")
 }
 
-func (h *TodoHandler) NewTodoHandler(todoService *service.TodoService) *TodoHandler {
+func NewTodoHandler(todoService *service.TodoService) *TodoHandler {
 	return &TodoHandler{
 		todoService: todoService,
 	}
